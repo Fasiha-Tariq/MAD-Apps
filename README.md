@@ -1,0 +1,1 @@
+All tasks related to the Mobile Application Development course have been uploaded to this repository. To access specific work (such as MidProject or Assignment_1), simply switch from the main branch to the respective branch.
