@@ -1,20 +1,33 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useContext } from "react";
+import { NavigationContainer, DefaultTheme, DarkTheme } from "@react-navigation/native";
 
-export default function App() {
+import RootNavigator from "./navigation/RootNavigator";
+
+import AuthProvider from "./context/AuthContext";
+import ThemeProvider, { ThemeContext } from "./context/ThemeContext";
+import CartProvider from "./context/CartContext";
+
+function AppContent() {
+  const { darkMode } = useContext(ThemeContext);
+
+  // navigation theme switch
+  const navTheme = darkMode ? DarkTheme : DefaultTheme;
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer theme={navTheme}>
+      <RootNavigator />
+    </NavigationContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <AuthProvider>
+      <ThemeProvider>
+        <CartProvider>
+          <AppContent />
+        </CartProvider>
+      </ThemeProvider>
+    </AuthProvider>
+  );
+}
